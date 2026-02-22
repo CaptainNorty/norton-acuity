@@ -1,3 +1,12 @@
-<p>blog page works!
-    
-</p>
+<ion-content [fullscreen]="true">
+  <div class="blog-page">
+    <h1 class="blog-page__title">Blog</h1>
+    <div class="blog-page__grid">
+      @for (post of posts; track post.slug) {
+        <app-blog-post-card [post]="post"></app-blog-post-card>
+      }
+    </div>
+  </div>
+
+  <app-footer></app-footer>
+</ion-content>

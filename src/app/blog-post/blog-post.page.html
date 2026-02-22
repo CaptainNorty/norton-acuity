@@ -1,3 +1,19 @@
-<p>Blog post: {{ postId }}</p>
+<ion-content [fullscreen]="true">
+  @if (post) {
+    <div class="blog-post">
+      <div class="blog-post__header">
+        <div>
+          <button class="blog-post__back" (click)="goBack()">&larr; Back to Blog</button>
+          <h1 class="blog-post__title">{{ post.title }}</h1>
+          <p class="blog-post__date">{{ post.date }}</p>
+        </div>
+        <button class="blog-post__copy" (click)="copyMarkdown()">
+          {{ copied ? 'Copied!' : 'Copy this page' }}
+        </button>
+      </div>
+      <div class="blog-post__content" [innerHTML]="contentHtml"></div>
+    </div>
+  }
 
-<app-footer></app-footer>
+  <app-footer></app-footer>
+</ion-content>

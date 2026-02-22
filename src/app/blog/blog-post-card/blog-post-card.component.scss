@@ -1,0 +1,33 @@
+.card {
+  border: 1px solid black;
+  border-radius: 0;
+  box-shadow: 3px 3px 0px #00000030;
+  padding: 24px;
+  cursor: pointer;
+  font-family: 'Fira Code', monospace;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 5px 5px 0px #00000030;
+  }
+
+  &__title {
+    margin: 0 0 12px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+  }
+
+  &__description {
+    margin: 0 0 16px 0;
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  &__date {
+    margin: 0;
+    font-size: 0.8rem;
+    color: #888;
+  }
+}
