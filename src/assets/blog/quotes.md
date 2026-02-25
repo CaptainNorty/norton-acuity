@@ -5,13 +5,13 @@ A growing collection of quotes that have shaped my thinking.
 ---
 
 <div class="quote-block">
-<p class="quote-block__text">"The best time to plant a tree was 20 years ago. The second best time is now."</p>
-<p class="quote-block__attribution">— Chinese Proverb</p>
+<p class="quote-block__text">"Clear language engenders clear thought, and clear thought is the most important benefit of education"</p>
+<p class="quote-block__attribution">— Richard Mitchell, <em>The Graves of Acadme</em></p>
 </div>
 
 <div class="quote-block">
-<p class="quote-block__text">"We are what we repeatedly do. Excellence, then, is not an act, but a habit."</p>
-<p class="quote-block__attribution">— Will Durant (summarizing Aristotle)</p>
+<p class="quote-block__text">"It is important that students bring a certain ragamuffin, barefoot irreverence to their studies; they are not here to worship what is known, but to question it."</p>
+<p class="quote-block__attribution">— John Bronowski</p>
 </div>
 
 <div class="quote-block">
