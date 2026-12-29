@@ -1,3 +1,82 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  width: 100%;
+  color: #0b1f3a;
+  // Faint blue "light source" just below the bottom edge.
+  background:
+    radial-gradient(120% 55% at 50% 118%, rgba(0, 116, 255, 0.14), transparent 70%),
+    #fff;
+}
+
+.hero-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  // A broad, soft clear center keeps the lines around the hero's edges.
+  -webkit-mask-image: radial-gradient(ellipse 88% 80% at 50% 50%, transparent 48%, #000 100%);
+  mask-image: radial-gradient(ellipse 88% 80% at 50% 50%, transparent 48%, #000 100%);
+
+  line {
+    vector-effect: non-scaling-stroke;
+    // Lines are staggered by lineSpacingSeconds (home.page.ts); the loop resets outside the hero.
+    // The decelerating curve makes lines bunch up as they rise, like a receding horizon.
+    animation: hero-line-rise 255s cubic-bezier(0.3, 0.45, 0.6, 0.85) infinite;
+  }
+}
+
+.hero-lines--glow {
+  filter: blur(6px);
+  opacity: 0.5;
+
+  line {
+    animation-name: hero-line-glow-rise;
+  }
+}
+
+// Only from/to keyframes: a middle keyframe would restart the easing curve.
+// Color, width and opacity all change with height: bright brand blue at the bottom,
+// fading to near-white hairlines at the top.
+@keyframes hero-line-rise {
+  from {
+    transform: translateY(600px);
+    stroke: #0074ff;
+    stroke-width: 2.4px;
+    stroke-opacity: 1;
+  }
+  to {
+    transform: translateY(-37.5px);
+    stroke: #dfe6ef;
+    stroke-width: 0.2px;
+    stroke-opacity: 0.5;
+  }
+}
+
+@keyframes hero-line-glow-rise {
+  from {
+    transform: translateY(600px);
+    stroke: #3d95ff;
+    stroke-width: 7px;
+    stroke-opacity: 0.8;
+  }
+  to {
+    transform: translateY(-37.5px);
+    stroke: #ffffff;
+    stroke-width: 1px;
+    stroke-opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-lines line {
+    animation-play-state: paused;
+  }
+}
+
 @keyframes slideDown {
   from {
     transform: scale(0.45) translateY(-6px);
@@ -9,105 +88,162 @@
   }
 }
 
-#container {
-  text-align: center;
-
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-#container a {
-  text-decoration: none;
-}
-
-.roc {
-  font-family: roc-grotesk-wide, sans-serif;
-  font-weight: 600;
-  font-style: normal;
-  font-size: 44px;
-  color: white;
-}
-
-.illustration-1 {
-  font-family: inter, sans-serif;
-  font-weight: 600;
-  font-style: normal;
-  font-size: 74px;
-  color: rgb(255, 255, 255);
-  -webkit-text-stroke: 2px #000000;
-}
-
 #illustration-container {
   position: absolute;
-  top: 50%;
+  z-index: 1;
+  top: 44%;
   left: 50%;
   transform: translate(-50%, -50%);
   display: grid;
   place-items: center;
-
-  &::before {
-    content: '';
-    grid-area: 1 / 1;
-    width: 0;
-    height: 0;
-    background-color: black;
-    border-radius: 50%;
-    z-index: 0;
-    transition: width 300ms ease-out, height 300ms ease-out;
-  }
-
-  &:has(img:hover)::before {
-    width: 290px;
-    height: 165px;
-  }
 
   img {
     grid-area: 1 / 1;
     transform: scale(0.45);
   }
 
-  img:nth-child(1) { z-index: 6; }
-  img:nth-child(2) {
-    z-index: 5;
+  img:not(:first-child) {
     opacity: 0;
     animation: slideDown 300ms ease-out forwards;
   }
+
+  img:nth-child(1) { z-index: 6; }
+  img:nth-child(2) { z-index: 5; }
   img:nth-child(3) {
     z-index: 4;
-    opacity: 0;
-    animation: slideDown 300ms ease-out 350ms forwards;
+    animation-delay: 350ms;
   }
   img:nth-child(4) {
     z-index: 3;
-    opacity: 0;
-    animation: slideDown 300ms ease-out 700ms forwards;
+    animation-delay: 700ms;
   }
   img:nth-child(5) {
     z-index: 2;
-    opacity: 0;
-    animation: slideDown 300ms ease-out 1050ms forwards;
+    animation-delay: 1050ms;
   }
   img:nth-child(6) {
     z-index: 1;
-    opacity: 0;
-    animation: slideDown 300ms ease-out 1400ms forwards;
+    animation-delay: 1400ms;
+  }
+}
+
+.hero-intro {
+  position: absolute;
+  z-index: 1;
+  top: calc(44% + 74px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(400px, calc(100% - 100px));
+  text-align: center;
+  font-family: inter, sans-serif;
+
+  p {
+    margin: 0 0 28px;
+    font-size: 15px;
+    line-height: 1.6;
+  }
+}
+
+.projects-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1px solid #0063db;
+  border-radius: 6px;
+  background: transparent;
+  color: #0063db;
+  font: 500 14px "Fira Code", monospace;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+
+  svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 180ms ease;
+  }
+
+  &:hover {
+    background: #0063db;
+    color: #fff;
+  }
+
+  &:hover svg, &:focus-visible svg {
+    transform: translateY(3px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0063db;
+    outline-offset: 4px;
+  }
+}
+
+.projects-section {
+  scroll-margin-top: 100px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projects-button, .projects-button svg {
+    transition: none;
+  }
+
+  .projects-button:hover svg, .projects-button:focus-visible svg {
+    transform: none;
   }
 }
 
 #bottom-text {
   position: absolute;
+  z-index: 1;
   bottom: 45px;
   left: 0;
   width: 100%;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  font-family: inter, sans-serif;
+  font-family: "Fira Code", monospace;
   font-weight: 500;
-  font-style: normal;
-  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 11px;
+
+  div {
+    display: grid;
+    place-items: center;
+  }
+
+  // Small white tags keep the labels readable over the brightest lines.
+  p {
+    margin: 0;
+    padding: 6px 12px;
+    background: #fff;
+    border: 1px solid rgba(0, 116, 255, 0.35);
+    border-radius: 999px;
+    box-shadow: 0 0 18px 6px #fff;
+  }
+}
+
+#left-text, #right-text {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  height: 140px;
+  font-family: "Fira Code", monospace;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 10px;
+  color: #0074ff;
+  text-wrap: nowrap;
 
   div {
     display: grid;
@@ -116,49 +252,15 @@
 }
 
 #left-text {
-  position: absolute;
-  top: 50%;
   left: 15px;
-  transform: translateY(-50%);
-  display: grid;
   grid-template-columns: 40px 1fr;
-  font-family: inter, sans-serif;
-  font-weight: 500;
-  font-style: normal;
-  font-size: 10px;
-  text-wrap: nowrap;
 
-  height: 140px;
-  display: grid;
-  place-items: center;
-
-  div {
-    display: grid;
-    place-items: center;
-    transform: rotate(270deg);
-  }
+  div { transform: rotate(270deg); }
 }
 
 #right-text {
-  position: absolute;
-  top: 50%;
   right: 15px;
-  transform: translateY(-50%);
-  display: grid;
   grid-template-columns: 1fr 40px;
-  font-family: inter, sans-serif;
-  font-weight: 500;
-  font-style: normal;
-  font-size: 10px;
-  text-wrap: nowrap;
 
-  height: 140px;
-  display: grid;
-  place-items: center;
-
-  div {
-    display: grid;
-    place-items: center;
-    transform: rotate(90deg);
-  }
+  div { transform: rotate(90deg); }
 }

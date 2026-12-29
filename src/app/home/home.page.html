@@ -1,5 +1,17 @@
 <ion-content [fullscreen]="true">
-  <section style="background-color: #f4f4f4; height: 100vh; width: 100%;">
+  <section class="hero">
+    <!-- Blurred copy of the lines underneath the crisp ones = soft glow. -->
+    <svg class="hero-lines hero-lines--glow" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      @for (line of heroLines; track line) {
+        <line x1="0" x2="1000" y1="0" y2="0" [style.animation-delay.s]="-line * lineSpacingSeconds" />
+      }
+    </svg>
+    <svg class="hero-lines" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      @for (line of heroLines; track line) {
+        <line x1="0" x2="1000" y1="0" y2="0" [style.animation-delay.s]="-line * lineSpacingSeconds" />
+      }
+    </svg>
+
     <div id="illustration-container">
       <img src="../../assets/acuity-illustration/layer-1.png" alt="">
       <img src="../../assets/acuity-illustration/layer-2.png" alt="">
@@ -7,6 +19,16 @@
       <img src="../../assets/acuity-illustration/layer-4.png" alt="">
       <img src="../../assets/acuity-illustration/layer-5.png" alt="">
       <img src="../../assets/acuity-illustration/layer-6.png" alt="">
+    </div>
+
+    <div class="hero-intro">
+      <p>Adam Norton's personal website.</p>
+      <button class="projects-button" type="button" (click)="seeProjects(projects)">
+        See Projects
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12 4v16m-6-6 6 6 6-6" />
+        </svg>
+      </button>
     </div>
 
     <div id="bottom-text">
@@ -33,7 +55,7 @@
     </div>
   </section>
 
-  <section style="height: 500px;">
+  <section #projects class="projects-section" style="height: 500px;">
     <p>Sample Content</p>
   </section>
 
